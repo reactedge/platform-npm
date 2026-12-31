@@ -52,9 +52,6 @@ temp
 *.trace
 *.span
 
-# Generated SSR snapshots
-services/widgets-ssr/snapshots/
-
 # Deployment artifacts
 artifacts/
 
@@ -79,7 +76,8 @@ venv/
 .pytest_cache/
 
 **/public/reactedge-runtime.json
-workspace/*
+# Preserve local store data from older installations
+/workspace/
 
 # Generated whitepaper diagram exports
 packages/docs/whitepaper/**/*.png
