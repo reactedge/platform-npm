@@ -19,6 +19,8 @@ When SSR or a preview needs only the public contract, expose a contract-only res
 
 ## Runtime integrations
 
+For journey tracking, request correlation or analytics, follow [widget-journey](../journey/SKILL.md).
+
 For host events and cross-widget signals, follow [events-binding](../events-binding/SKILL.md).
 Keep widget-specific behaviour out of shared template files and the entire `src/activity/` folder.
 

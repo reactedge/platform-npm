@@ -166,6 +166,11 @@ export function registerCreateWidgetTool(server: McpServer) {
                 name
             );
 
+            // Copy shared files unchanged after variant token replacement.
+            await cp(resolve(templateRoot, "shared"), widgetDirectory, {
+                recursive: true,
+            });
+
             const packageTemplateContent = await readFile(
                 packageTemplate,
                 "utf8"
