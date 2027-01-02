@@ -17,8 +17,9 @@ Declare each signal in the sender's `signals.emits` and the receiver's
 and what happens when either widget mounts first.
 
 Use lowercase words separated by dashes (kebab-case) for new host events,
-cross-widget signals and journey events. For example, use `form-visited`,
-`form-started` and `form-submitted`. For namespaced signals, keep the prefix
+cross-widget signals and journey events. For example, use `feature-seen`,
+`feature-complete` and `feature-failed`. See [widget-journey](../journey/SKILL.md)
+for the distinction between host signals, operational events and analytics. For namespaced signals, keep the prefix
 and apply kebab-case after the colon, as in `reactedge:seller-results`.
 Use the same spelling in capabilities, publishers, listeners and tests.
 
