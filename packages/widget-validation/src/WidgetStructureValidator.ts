@@ -56,7 +56,13 @@ const requiredFiles = {
  * concerns such as SSR, runtime configuration and host implementation
  * are declared separately.
  */
+const journeyModels = new Set([
+    "src/activity/Model/Analytics.ts",
+    "src/activity/Model/Observability.ts",
+]);
+
 const sharedFiles = [
+    ...journeyModels,
     "vite.npm.config.ts",
     "vite.config.ts",
     "tsconfig.node.json",
@@ -192,7 +198,7 @@ export class WidgetStructureValidator {
                 comparison.canonicalMissing.length === 0 &&
                 comparison.modified.length === 0,
 
-            missing: [...missing, ...comparison.missing],
+            missing: [...new Set([...missing, ...comparison.missing])],
             canonicalMissing: comparison.canonicalMissing,
             modified: comparison.modified,
             unexpected,
@@ -259,14 +265,16 @@ export class WidgetStructureValidator {
 
         for (const file of files) {
             const actual = resolve(widgetRoot, file);
-            const canonical = resolve(canonicalRoot, file);
+            const canonical = journeyModels.has(file)
+                ? resolve(this.repositoryRoot, "packages/widget-template/shared", file)
+                : resolve(canonicalRoot, file);
 
-            if (!existsSync(actual)) {
+            if (!existsSync(actual) || !lstatSync(actual).isFile()) {
                 missing.push(file);
                 continue;
             }
 
-            if (!existsSync(canonical)) {
+            if (!existsSync(canonical) || !lstatSync(canonical).isFile()) {
                 canonicalMissing.push(file);
                 continue;
             }
