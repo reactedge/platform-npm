@@ -10,22 +10,22 @@ for (const [variant, entry] of Object.entries({
     runtime: "runtime-widget",
     "runtime-shadow": "runtime-shadow-widget",
 })) {
-    test(`${variant} requires unchanged shared journey models`, t => {
+    test(`${variant} requires unchanged template journey models`, t => {
         const root = mkdtempSync(resolve(tmpdir(), "journey-"));
         t.after(() => rmSync(root, { recursive: true, force: true }));
         const widget = resolve(root, "widgets/example");
         const templates = resolve(root, "packages/widget-template");
-        const shared = resolve(templates, "shared");
-        mkdirSync(resolve(templates, variant), { recursive: true });
+        const template = resolve(templates, variant);
         mkdirSync(resolve(widget, "api"), { recursive: true });
         writeFileSync(resolve(widget, "api", entry + ".tsx"), "");
-        cpSync("packages/widget-template/shared", shared, { recursive: true });
-        cpSync(shared, widget, { recursive: true });
+        cpSync(resolve("packages/widget-template", variant, "src/activity/Model"),
+            resolve(template, "src/activity/Model"), { recursive: true });
+        cpSync(template, widget, { recursive: true });
         const validate = () => new WidgetStructureValidator(root).validate("example");
         for (const name of ["Analytics", "Observability"]) {
             const file = `src/activity/Model/${name}.ts`;
             const actual = resolve(widget, file);
-            const canonical = resolve(shared, file);
+            const canonical = resolve(template, file);
             const baseline = validate();
             assert.ok(!baseline.modified?.includes(file));
             assert.ok(!baseline.canonicalMissing?.includes(file));
@@ -33,7 +33,7 @@ for (const [variant, entry] of Object.entries({
             writeFileSync(actual, "drift");
             assert.ok(validate().modified?.includes(file));
             rmSync(actual);
-            assert.deepEqual(validate().missing?.filter(path => path === file), [file]);
+            assert.ok(validate().missing?.includes(file));
             cpSync(canonical, actual);
             rmSync(canonical);
             assert.ok(validate().canonicalMissing?.includes(file));

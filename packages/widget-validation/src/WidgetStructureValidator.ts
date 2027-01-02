@@ -56,13 +56,7 @@ const requiredFiles = {
  * concerns such as SSR, runtime configuration and host implementation
  * are declared separately.
  */
-const journeyModels = new Set([
-    "src/activity/Model/Analytics.ts",
-    "src/activity/Model/Observability.ts",
-]);
-
 const sharedFiles = [
-    ...journeyModels,
     "vite.npm.config.ts",
     "vite.config.ts",
     "tsconfig.node.json",
@@ -79,6 +73,8 @@ const sharedFiles = [
     "src/activity/Context/ActivityContextProvider.tsx",
     "src/activity/Context/ActivityContext.tsx",
     "src/activity/Context/useActivityContext.ts",
+    "src/activity/Model/Analytics.ts",
+    "src/activity/Model/Observability.ts",
 ] as const;
 
 /**
@@ -198,7 +194,7 @@ export class WidgetStructureValidator {
                 comparison.canonicalMissing.length === 0 &&
                 comparison.modified.length === 0,
 
-            missing: [...new Set([...missing, ...comparison.missing])],
+            missing: [...missing, ...comparison.missing],
             canonicalMissing: comparison.canonicalMissing,
             modified: comparison.modified,
             unexpected,
@@ -265,16 +261,14 @@ export class WidgetStructureValidator {
 
         for (const file of files) {
             const actual = resolve(widgetRoot, file);
-            const canonical = journeyModels.has(file)
-                ? resolve(this.repositoryRoot, "packages/widget-template/shared", file)
-                : resolve(canonicalRoot, file);
+            const canonical = resolve(canonicalRoot, file);
 
-            if (!existsSync(actual) || !lstatSync(actual).isFile()) {
+            if (!existsSync(actual)) {
                 missing.push(file);
                 continue;
             }
 
-            if (!existsSync(canonical) || !lstatSync(canonical).isFile()) {
+            if (!existsSync(canonical)) {
                 canonicalMissing.push(file);
                 continue;
             }

@@ -9,9 +9,9 @@ Follow [common](../common/SKILL.md) and [events-binding](../events-binding/SKILL
 Use [ContactUs](https://github.com/reactedge/widget-contactus) as the reference.
 Read its src/state/ContactJourney/contactJourney.ts, src/activity/Model/{Observability,Analytics}.ts
 and tests/contactus.spec.ts. MCP create_widget copies the canonical models from
-packages/widget-template/shared/src/activity/Model/ into src/activity/Model/.
+packages/widget-template/<variant>/src/activity/Model/ into src/activity/Model/.
 For existing widgets compare both files, preserve any local changes for review,
-and sync the unchanged shared originals. Run validate_structure before wiring
+and sync the unchanged originals from the matching template. Run validate_structure before wiring
 the adapter. Never import another widget at runtime.
 
 ## Map the feature
